@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaStore — Buy & Sell Fish</title>
+  <!-- Links the CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="logo">🐠 AquaStore</div>
+    <button id="cart-btn" class="cart-btn">
+      🛒 Cart (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- Left / Top Section: Sell a Fish Form -->
+    <section class="sell-section">
+      <h2>Sell Your Fish</h2>
+      <form id="sell-form">
+        <input type="text" id="fish-name" placeholder="Fish Name (e.g., Betta)" required>
+        <input type="number" id="fish-price" placeholder="Price ($)" step="0.01" min="0.50" required>
+        <select id="fish-category">
+          <option value="Freshwater">Freshwater</option>
+          <option value="Saltwater">Saltwater</option>
+          <option value="Exotic">Exotic</option>
+        </select>
+        <input type="text" id="fish-seller" placeholder="Your Name / Shop" required>
+        <button type="submit" class="btn-primary">List Fish for Sale</button>
+      </form>
+    </section>
+
+    <!-- Main Section: Buy Fish Marketplace -->
+    <section class="market-section">
+      <div class="market-header">
+        <h2>Available Fish</h2>
+        <div class="filters">
+          <input type="text" id="search-input" placeholder="Search fish...">
+          <select id="category-filter">
+            <option value="All">All Categories</option>
+            <option value="Freshwater">Freshwater</option>
+            <option value="Saltwater">Saltwater</option>
+            <option value="Exotic">Exotic</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- JavaScript injects fish cards here -->
+      <div id="fish-grid" class="fish-grid"></div>
+    </section>
+  </main>
+
+  <!-- Shopping Cart Modal -->
+  <div id="cart-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Your Shopping Cart</h3>
+        <button id="close-cart" class="close-btn">&times;</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-footer">
+        <p>Total: <strong>$<span id="cart-total">0.00</span></strong></p>
+        <button id="checkout-btn" class="btn-primary">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Links the JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
